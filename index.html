@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131921"><meta name="description" content="Responsive Amazon-style e-commerce demo with search, cart, wishlist, accounts, orders and admin tools.">
+  <title>Amazonia — Online Shopping Demo</title><link rel="icon" href="amazon-logo.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="#home" aria-label="Amazonia home"><img src="amazon-logo.png" alt="Amazonia"></a>
+    <button class="location top-action" id="deliveryBtn"><span class="tiny">Delivering to</span><strong>India ▾</strong></button>
+    <form id="searchForm" class="searchbar"><select id="categorySelect" aria-label="Search category"><option value="All">All</option></select><input id="searchInput" placeholder="Search Amazonia" aria-label="Search products"><button aria-label="Search">⌕</button></form>
+    <button class="top-action account-action" id="accountBtn"><span class="tiny">Hello, sign in</span><strong>Account & Lists ▾</strong></button>
+    <button class="top-action orders-action" id="ordersBtn"><span class="tiny">Returns</span><strong>& Orders</strong></button>
+    <button class="cart-action" id="cartBtn"><span class="cart-icon">🛒</span><span class="cart-count" id="cartCount">0</span><strong>Cart</strong></button>
+  </div>
+  <nav class="subnav"><button id="allCategoriesBtn">☰ All</button><a href="#deals" data-filter="Deals">Today's Deals</a><a href="#products" data-filter="Electronics">Electronics</a><a href="#products" data-filter="Fashion">Fashion</a><a href="#products" data-filter="Home">Home & Kitchen</a><a href="#products" data-filter="Books">Books</a><span class="nav-spacer"></span><button id="wishlistBtn">♡ Wishlist <span id="wishlistCount">0</span></button><button id="adminBtn" class="hidden">Admin</button></nav>
+</header>
+<main id="home">
+  <section class="hero" id="deals"><div class="hero-copy"><span class="eyebrow">THE BIG EVERYDAY SALE</span><h1>Find your next<br>favourite thing.</h1><p>Great picks for your home, work and everyday life.</p><button class="primary-btn" id="shopNowBtn">Shop today's picks</button></div><div class="hero-art"><div class="art-circle"></div><div class="art-card art-card-one">🎧<span>Audio</span></div><div class="art-card art-card-two">⌚<span>Wearables</span></div><div class="art-card art-card-three">🏠<span>Home</span></div></div><div class="hero-dots"><i></i><i></i><i></i></div></section>
+  <section class="welcome-strip" id="welcomeStrip"><span>Welcome to Amazonia</span><span>Everyday value · Easy shopping · Made for you</span></section>
+  <section class="section-head" id="products"><div><p class="eyebrow">EXPLORE THE COLLECTION</p><h2 id="listingTitle">Popular products</h2></div><div class="listing-controls"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="rating">Customer rating</option></select></div></section>
+  <div class="category-pills" id="categoryPills"></div>
+  <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  <section class="trust-row"><div>📦 <strong>Easy ordering</strong><span>Simple checkout demo</span></div><div>🔒 <strong>Account controls</strong><span>Your demo data stays in this browser</span></div><div>↩️ <strong>Order history</strong><span>Review your previous orders</span></div></section>
+  <footer><div class="footer-top"><strong>Amazonia</strong><span>A responsive e-commerce learning project</span><button id="backToTop">Back to top ↑</button></div><div class="footer-links"><span>About this demo</span><span>Privacy: demo data is stored locally</span><span>Payments are simulated — no money is charged</span></div><p>© 2026 Amazonia Demo. Not affiliated with Amazon.</p></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="overlay hidden" id="overlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+<script src="app.js"></script>
+</body></html>

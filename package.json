@@ -1,0 +1,7 @@
+{
+  "name": "amazonia-responsive-shopping-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive Amazon-style front-end shopping demo",
+  "scripts": {"start": "npx serve ."}
+}

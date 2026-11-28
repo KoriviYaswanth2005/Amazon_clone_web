@@ -1,32 +1,48 @@
 # Amazonia — Responsive Amazon-style Shopping Website
 
-This is a responsive, browser-runnable e-commerce learning project built after inspecting `flutterzon_bloc-main.zip`. The uploaded project is a **Flutter mobile app** with a Node.js/Express/MongoDB server; it does not contain a ready-made website frontend. This folder is a new responsive web frontend inspired by the same marketplace features.
+A responsive, browser-runnable e-commerce front-end built by **Yaswanth Infotech** as a learning project. It recreates the core shopping flow of an Amazon-style marketplace: browsing, search, cart, checkout, orders and an admin dashboard.
 
-## Features included
+## Features
 
 - Responsive home page, product cards, category pills and search
-- Category dropdown, search by product title/category/description, and sort by price/rating
-- Product details, product ratings and written reviews
-- Signup and sign-in demo flow
-- Persistent cart, quantity updates, delete and save-for-later/wishlist
+- Category dropdown, search by title/category/description, and sort by price or rating
+- Product details, ratings and written reviews
+- Sign-up and sign-in demo flow
+- Persistent cart with quantity updates, delete and save-for-later/wishlist
 - Checkout form, simulated payment choices, stock checks and order creation
-- Order history for customers; order list/status updates for admin
+- Order history for customers; order list and status updates for admins
 - Admin dashboard with overview metrics, product create/edit/delete, orders and customer list
 - Browser persistence using `localStorage`
 
-## Run locally
+## Project structure
 
-### Simplest method
-
-1. Extract the ZIP.
-2. Open `index.html` in a modern browser. Most features work without a build step.
-3. For a local web server (recommended), install Node.js 18+ and run these commands from this folder:
-
-```bash
-npx serve .
+```
+.
+├── index.html          # Main shopping page
+├── app.js              # Application logic (cart, checkout, admin, storage)
+├── styles.css          # Styling
+├── developer.html      # Developer page
+├── amazon-logo.png     # Logos
+├── amazon-black-logo.png
+├── package.json
+└── README.md
 ```
 
-Then open the local URL printed in the terminal (usually `http://localhost:3000`). If `npx` asks to install `serve`, approve it.
+## Run locally
+
+No build step is needed.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/KoriviYaswanth2005/amazon_clone_web.git
+   cd amazon_clone_web
+   ```
+2. Open `index.html` in a modern browser. Most features work without a server.
+3. For a local server (recommended), with Node.js 18+ installed:
+   ```bash
+   npx serve .
+   ```
+   Then open the URL shown in the terminal, usually `http://localhost:3000`.
 
 You can also use VS Code's **Live Server** extension and choose **Open with Live Server** on `index.html`.
 
@@ -35,14 +51,24 @@ You can also use VS Code's **Live Server** extension and choose **Open with Live
 - Email: `admin@amazonia.local`
 - Password: `Admin123!`
 
-Use **Account & Lists** to sign in. The Admin button will appear after admin sign-in.
+Sign in through **Account & Lists**. The Admin button appears after an admin signs in. These credentials exist only in the browser's local demo data.
 
-## Important limitations before production
+## Limitations
 
-This is a functional **front-end demo**, not a secure production commerce system. It stores users (including demo passwords), products, carts, orders and reviews in this browser's `localStorage`. Anyone with access to the browser can inspect or alter that data. There is no shared database, server-side authorization, email verification, shipping integration, tax calculation, or real payment processing. UPI/card choices are explicitly simulated; no payment details are collected and no money is charged. Product photos load from Unsplash and therefore need an internet connection.
+This is a **front-end demo**, not a secure production shop.
 
-For a real public launch, add a server API (Express/Nest/Fastify), MongoDB or PostgreSQL, hashed passwords (Argon2/bcrypt), secure HttpOnly sessions or carefully managed tokens, server-side role checks, validation/rate limiting, image upload storage, order/inventory transactions, HTTPS, privacy/terms, and a payment gateway such as Razorpay/Stripe in test mode first. Never rely on client-side admin checks for security.
+- Users (including demo passwords), products, carts, orders and reviews are stored in the browser's `localStorage`. Anyone with access to the browser can read or change them.
+- There is no shared database, no server-side authorisation, no email verification, no shipping or tax calculation, and no real payment processing. UPI and card options are simulated; no payment details are collected.
+- Product photos load from Unsplash, so an internet connection is needed.
 
-## Project relationship
+## Before a production launch
 
-The supplied `flutterzon_bloc-main.zip` README describes a Flutter + BLoC app with a Node/Express/MongoDB backend. The web project here is standalone and does not change the uploaded ZIP or automatically connect to its backend. A follow-up integration can adapt the existing server routes to a browser API, but backend configuration and credentials will be required.
+- Add a server API (Express, Nest or Fastify) with a database such as MongoDB or PostgreSQL.
+- Hash passwords (bcrypt or Argon2) and use secure HttpOnly sessions or managed tokens.
+- Enforce role checks on the server, and validate input and rate-limit requests.
+- Store product images on a file service, and make order and stock updates transactional.
+- Serve over HTTPS, add privacy and terms pages, and test a payment gateway such as Razorpay or Stripe in test mode first.
+
+## Licence
+
+Created for educational and learning purposes. © Yaswanth Infotech. All rights reserved.
